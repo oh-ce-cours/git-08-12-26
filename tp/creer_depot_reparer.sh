@@ -18,6 +18,20 @@ if [ $# -ne 1 ]; then
     exit 1
 fi
 
+# refuse de créer le dépôt d'exercice à l'intérieur d'un autre dépôt Git
+# (par exemple dans le dossier du cours cloné) : on aurait un dépôt dans un dépôt
+verifier_hors_depot() {
+    local parent
+    parent="$(dirname "$1")"
+    mkdir -p "$parent"
+    if git -C "$parent" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+        echo "$1 serait dans le dépôt Git $(git -C "$parent" rev-parse --show-toplevel)." >&2
+        echo "Choisissez un dossier en dehors, par exemple dans ~/formation/." >&2
+        exit 1
+    fi
+}
+verifier_hors_depot "$1"
+
 if [ -d "$1" ] && [ -n "$(ls -A "$1")" ]; then
     echo "Le dossier $1 n'est pas vide : choisissez un autre dossier."
     exit 1

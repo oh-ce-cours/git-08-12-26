@@ -22,6 +22,20 @@ set -euo pipefail
 
 DOSSIER="${1:?Indiquez le dossier à créer, par exemple : bash creer_depot_partage.sh ~/formation/collab}"
 MODE="${2:-}"
+
+# refuse de créer le dépôt d'exercice à l'intérieur d'un autre dépôt Git
+# (par exemple dans le dossier du cours cloné) : on aurait un dépôt dans un dépôt
+verifier_hors_depot() {
+    local parent
+    parent="$(dirname "$1")"
+    mkdir -p "$parent"
+    if git -C "$parent" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+        echo "$1 serait dans le dépôt Git $(git -C "$parent" rev-parse --show-toplevel)." >&2
+        echo "Choisissez un dossier en dehors, par exemple dans ~/formation/." >&2
+        exit 1
+    fi
+}
+verifier_hors_depot "$DOSSIER"
 ICI="$(cd "$(dirname "$0")" && pwd)"
 SOURCE="$ICI/depot_commun"
 

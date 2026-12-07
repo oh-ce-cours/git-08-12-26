@@ -37,6 +37,8 @@ cd tp
 bash creer_depot_specs.sh ~/formation/specs-flux
 ```
 
+Créez les dépôts d'exercice dans `~/formation/`, **pas dans ce dossier** : ce dossier est lui-même un dépôt Git si vous l'avez cloné, et les scripts refusent de créer un dépôt à l'intérieur d'un autre.
+
 Ils marchent sans Internet et ne modifient pas votre configuration Git. Toutes les données des exercices sont fictives.
 
 ## Le programme

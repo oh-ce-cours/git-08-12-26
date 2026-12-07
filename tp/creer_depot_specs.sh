@@ -3,7 +3,7 @@
 # (spécifications en Markdown + scripts SQL), avec 3 mois d'historique et 3 auteurs.
 #
 # Utilisation (Git Bash sous Windows, ou tout terminal Linux / macOS) :
-#     bash creer_depot_specs.sh                 # crée ./specs-flux
+#     bash creer_depot_specs.sh                 # crée ~/formation/specs-flux
 #     bash creer_depot_specs.sh ~/formation/specs-flux
 #
 # - fonctionne sans Internet et sans droits administrateur ;
@@ -15,7 +15,21 @@
 
 set -euo pipefail
 
-CIBLE="${1:-specs-flux}"
+CIBLE="${1:-$HOME/formation/specs-flux}"
+
+# refuse de créer le dépôt d'exercice à l'intérieur d'un autre dépôt Git
+# (par exemple dans le dossier du cours cloné) : on aurait un dépôt dans un dépôt
+verifier_hors_depot() {
+    local parent
+    parent="$(dirname "$1")"
+    mkdir -p "$parent"
+    if git -C "$parent" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+        echo "$1 serait dans le dépôt Git $(git -C "$parent" rev-parse --show-toplevel)." >&2
+        echo "Choisissez un dossier en dehors, par exemple dans ~/formation/." >&2
+        exit 1
+    fi
+}
+verifier_hors_depot "$CIBLE"
 
 if [ -e "$CIBLE" ] && [ -n "$(ls -A "$CIBLE" 2>/dev/null)" ]; then
     echo "Le dossier $CIBLE existe déjà et n'est pas vide : supprimez-le ou choisissez un autre nom." >&2
