@@ -22,7 +22,8 @@ Sans Git : bouton Code › Download ZIP, à refaire pour récupérer les nouveau
 
 | Fichier | Quoi |
 |---|---|
-| `support_cours.pdf` | le support de cours, liens cliquables |
+| `support_cours.pdf` | le support de cours, une diapositive par page, liens cliquables |
+| `support_cours_2_par_page.pdf` | le même, deux diapositives par page A4, pour imprimer ou annoter |
 | `travaux_pratiques.pdf` | le cahier de travaux pratiques (TP 0 à 8) |
 | `tp/creer_depot_specs.sh` | crée le dépôt d'exercice des TP 6 et 8 |
 | `tp/creer_depot_reparer.sh` | crée le dépôt du TP 4 (« J'ai cassé mon dépôt, je répare ») |
