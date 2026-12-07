@@ -2,7 +2,7 @@
 
 Formateur : Matthieu Falce, matthieu@falce.net
 
-Page de la formation (horaires, ressources) : https://matthieu-falce.notion.site/42cfd641a6368170acecc4015428bf02
+Page de la formation (horaires, ressources) : https://matthieu-falce.notion.site/Orsys-GIT-8-9-d-cembre-2026-42cfd641a6368170acecc4015428bf02
 
 Ce dossier est mis à jour pendant les deux jours : ce que je tape en cours arrive dans `tape_en_cours/`, les corrections à la fin de la formation.
 
