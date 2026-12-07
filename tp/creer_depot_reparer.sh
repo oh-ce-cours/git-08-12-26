@@ -2,6 +2,7 @@
 # Crée le dépôt d'entraînement du TP « J'ai cassé mon dépôt, je répare ».
 #
 # Usage (Linux, macOS ou « Git Bash » sous Windows) :
+#     bash creer_depot_reparer.sh            # crée ~/formation-git-8-decembre-2026/tp-reparer
 #     bash creer_depot_reparer.sh DOSSIER
 #
 # Il crée :
@@ -13,10 +14,7 @@
 
 set -euo pipefail
 
-if [ $# -ne 1 ]; then
-    echo "Usage : bash creer_depot_reparer.sh DOSSIER"
-    exit 1
-fi
+CIBLE="${1:-$HOME/formation-git-8-decembre-2026/tp-reparer}"
 
 # refuse de créer le dépôt d'exercice à l'intérieur d'un autre dépôt Git
 # (par exemple dans le dossier du cours cloné) : on aurait un dépôt dans un dépôt
@@ -26,18 +24,18 @@ verifier_hors_depot() {
     mkdir -p "$parent"
     if git -C "$parent" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
         echo "$1 serait dans le dépôt Git $(git -C "$parent" rev-parse --show-toplevel)." >&2
-        echo "Choisissez un dossier en dehors, par exemple dans ~/formation/." >&2
+        echo "Choisissez un dossier en dehors, par exemple dans ~/formation-git-8-decembre-2026/." >&2
         exit 1
     fi
 }
-verifier_hors_depot "$1"
+verifier_hors_depot "$CIBLE"
 
-if [ -d "$1" ] && [ -n "$(ls -A "$1")" ]; then
-    echo "Le dossier $1 n'est pas vide : choisissez un autre dossier."
+if [ -d "$CIBLE" ] && [ -n "$(ls -A "$CIBLE")" ]; then
+    echo "Le dossier $CIBLE n'est pas vide : choisissez un autre dossier."
     exit 1
 fi
-mkdir -p "$1"
-RACINE="$(cd "$1" && pwd)"
+mkdir -p "$CIBLE"
+RACINE="$(cd "$CIBLE" && pwd)"
 DISTANT="$RACINE/distant.git"
 DEPOT="$RACINE/depot"
 

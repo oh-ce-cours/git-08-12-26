@@ -30,14 +30,14 @@ Sans Git : bouton Code › Download ZIP, à refaire pour récupérer les nouveau
 | `tp/depot_commun/` | le contenu de départ du dépôt commun du TP 7 |
 | `tape_en_cours/` | ce que je tape pendant la formation |
 
-Les scripts se lancent dans Git Bash, depuis le dossier `tp/`, par exemple :
+Les scripts se lancent dans Git Bash, depuis le dossier `tp/`. Sans argument, ils créent leur dépôt dans `~/formation-git-8-decembre-2026/`. Par exemple :
 
 ```bash
 cd tp
-bash creer_depot_specs.sh ~/formation/specs-flux
+bash creer_depot_specs.sh ~/formation-git-8-decembre-2026/specs-flux
 ```
 
-Créez les dépôts d'exercice dans `~/formation/`, **pas dans ce dossier** : ce dossier est lui-même un dépôt Git si vous l'avez cloné, et les scripts refusent de créer un dépôt à l'intérieur d'un autre.
+Créez les dépôts d'exercice dans `~/formation-git-8-decembre-2026/`, **pas dans ce dossier** : ce dossier est lui-même un dépôt Git si vous l'avez cloné, et les scripts refusent de créer un dépôt à l'intérieur d'un autre.
 
 Ils marchent sans Internet et ne modifient pas votre configuration Git. Toutes les données des exercices sont fictives.
 

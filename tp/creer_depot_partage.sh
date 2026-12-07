@@ -7,10 +7,10 @@
 # Utilisation (Git Bash sous Windows, ou tout terminal Linux / macOS),
 # depuis le dossier qui contient ce script :
 #
-#   bash creer_depot_partage.sh ~/formation/collab
-#       -> ~/formation/collab/base-flux.git   (le serveur)
-#       -> ~/formation/collab/poste-A          (copie de travail de la personne A)
-#       -> ~/formation/collab/poste-B          (copie de travail de la personne B)
+#   bash creer_depot_partage.sh ~/formation-git-8-decembre-2026/collab
+#       -> ~/formation-git-8-decembre-2026/collab/base-flux.git   (le serveur)
+#       -> ~/formation-git-8-decembre-2026/collab/poste-A          (copie de travail de la personne A)
+#       -> ~/formation-git-8-decembre-2026/collab/poste-B          (copie de travail de la personne B)
 #
 #   bash creer_depot_partage.sh //serveur/partage/formation-git --serveur-seul
 #       -> uniquement //serveur/partage/formation-git/base-flux.git, que chaque
@@ -20,7 +20,7 @@
 
 set -euo pipefail
 
-DOSSIER="${1:?Indiquez le dossier à créer, par exemple : bash creer_depot_partage.sh ~/formation/collab}"
+DOSSIER="${1:-$HOME/formation-git-8-decembre-2026/collab}"
 MODE="${2:-}"
 
 # refuse de créer le dépôt d'exercice à l'intérieur d'un autre dépôt Git
@@ -31,7 +31,7 @@ verifier_hors_depot() {
     mkdir -p "$parent"
     if git -C "$parent" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
         echo "$1 serait dans le dépôt Git $(git -C "$parent" rev-parse --show-toplevel)." >&2
-        echo "Choisissez un dossier en dehors, par exemple dans ~/formation/." >&2
+        echo "Choisissez un dossier en dehors, par exemple dans ~/formation-git-8-decembre-2026/." >&2
         exit 1
     fi
 }
