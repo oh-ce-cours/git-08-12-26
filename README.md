@@ -18,6 +18,15 @@ Sans Git : bouton Code › Download ZIP, à refaire pour récupérer les nouveau
 
    ![Download ZIP, en bas du menu](medias/telecharger_2_download_zip.png)
 
+
+## Stagiaires
+
+Feuilles d'émargement : à signer chaque demi-journée.
+
+Validation des acquis : au début de la formation. Évaluations : à la fin de la formation.
+
+**Lien participants : https://docadmin.orsys.fr/, mot de passe : PT6tSnkyk**
+
 ## Contenu
 
 | Fichier | Quoi |
