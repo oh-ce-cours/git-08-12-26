@@ -1,5 +1,5 @@
 # Git, mettre en œuvre le contrôle de versions : 8 et 9 décembre 2026
-
+toto
 Formateur : Matthieu Falce, matthieu@falce.net
 
 Page de la formation (horaires, ressources) : https://matthieu-falce.notion.site/Orsys-GIT-8-9-d-cembre-2026-42cfd641a6368170acecc4015428bf02
