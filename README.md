@@ -4,7 +4,7 @@ Formateur : Matthieu Falce, matthieu@falce.net
 
 Page de la formation (horaires, ressources) : https://matthieu-falce.notion.site/Orsys-GIT-8-9-d-cembre-2026-42cfd641a6368170acecc4015428bf02
 
-Ce dossier est mis à jour pendant les deux jours : ce que je tape en cours arrive dans `tape_en_cours/`, les corrections à la fin de la formation.
+Ce dossier est mis à jour pendant les deux jours : ce que je tape en cours arrive dans `tape_en_cours/`, les corrections des travaux pratiques sont dans `corrections/`.
 
 Pour le récupérer avec Git : `git clone https://github.com/oh-ce-cours/git-08-12-26.git`, puis `git pull` pour les nouveautés.
 
